@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Indian Pincode Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Indian Pincode Lookup</h2>
+        <form method="post">
+            <input type="text" name="pincode" placeholder="Enter Pincode" required>
+            <br>
+            <button type="submit">Search</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if result %}
+        <div class="result">
+            <h3>Results:</h3>
+            <ul>
+                <li><strong>Pincode:</strong> {{ result['pincode'] }}</li>
+                <li><strong>District:</strong> {{ result['district'] }}</li>
+                <li><strong>Area:</strong> {{ result['area'] }}</li>
+                <li><strong>State:</strong> {{ result['state'] }}</li>
+                <li><strong>Latitude:</strong> {{ result['latitude'] }}</li>
+                <li><strong>Longitude:</strong> {{ result['longitude'] }}</li>
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
